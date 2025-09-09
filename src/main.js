@@ -57,13 +57,14 @@ tags.forEach(tagBtn => {
         tagBtn.classList.add('active');
 
         const selectedTag = tagBtn.dataset.tag;
-        const projects = document.querySelectorAll(".project-card");
-        projects.forEach(project=>{
+        const links = document.querySelectorAll(".project-grid a");
+        links.forEach(link=>{
+            const project = link.querySelector(".project-card")
             const projectTag = project.dataset.tag;
             if (selectedTag === 'all'|| projectTag.includes(selectedTag)){
-                project.style.display = 'block';
+                link.style.display = 'block';
             } else{
-                project.style.display = 'none';
+                link.style.display = 'none';
             }
         });
     });
